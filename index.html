@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115年度 各單位重點工作 KPI/OKR 及效益總整</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: var(--secondary-color);
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-bottom: 1px solid #46637f;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #ecf0f1;
+            padding: 15px 20px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 1rem;
+            border-bottom: 1px solid #3d566e;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .unit-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .unit-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        th {
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+            width: 15%;
+        }
+        
+        /* Specific column widths */
+        th:nth-child(1) { width: 15%; } /* 工項 */
+        th:nth-child(2) { width: 25%; } /* OKR */
+        th:nth-child(3) { width: 25%; } /* KPI */
+        th:nth-child(4) { width: 35%; } /* 效益 */
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .citation {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            vertical-align: super;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-bottom: 4px;
+            color: white;
+        }
+        .tag-kpi { background-color: #e67e22; }
+        .tag-okr { background-color: #27ae60; }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #777;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; height: auto; overflow: auto; }
+            .sidebar { width: 100%; height: auto; }
+            .nav-buttons { flex-direction: row; overflow-x: auto; }
+            .nav-btn { white-space: nowrap; border-bottom: none; border-right: 1px solid #3d566e; }
+            th, td { display: block; width: 100%; }
+            th { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            CWA 115年度計畫總覽
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showUnit('forecast')">氣象預報中心</button>
+            <button class="nav-btn" onclick="showUnit('seismology')">地震測報中心</button>
+            <button class="nav-btn" onclick="showUnit('south')">南區氣象中心</button>
+            <button class="nav-btn" onclick="showUnit('info')">數值資訊組</button>
+            <button class="nav-btn" onclick="showUnit('remote')">海氣遙測組</button>
+            <button class="nav-btn" onclick="showUnit('climate')">海象氣候組</button>
+            <button class="nav-btn" onclick="showUnit('obs')">大氣觀測組</button>
+            <button class="nav-btn" onclick="showUnit('tech')">科技發展組</button>
+            <button class="nav-btn" onclick="showUnit('planning')">綜合規劃組</button>
+            <button class="nav-btn" onclick="showUnit('admin')">秘書室/人事室</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- 氣象預報中心 -->
+        <div id="forecast" class="unit-section active">
+            <div class="content-header">
+                <h2>氣象預報中心</h2>
+                <p>重點工作：精緻預報技術提升 (FIFOW)、雷達災防預警 (R2)、AI 數位預報指引 (P7)</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>精緻預報及劇烈天氣預警技術提升 (FIFOW)</td>
+                        <td>
+                            1. 建立以動力為基礎的第三代地面氣象分析場。<br>
+                            2. 完成紫外線逐3小時預報指引模組。<br>
+                            3. 完成研發未來一周天氣預報自動繪圖技術。<span class="citation">[1]</span>
+                        </td>
+                        <td>
+                            1. 結合數值模式與統計方法發展地面氣象分析場。<br>
+                            2. 強化鄉鎮尺度風力預報能力，並完成紫外線逐3小時預報指引模組。<br>
+                            3. 研發未來一週天氣預報自動繪圖技術。<span class="citation">[1]</span>
+                        </td>
+                        <td>
+                            1. 提供更精準天氣資訊，強化防救災應變能力。<br>
+                            2. 提供精準鄉鎮風力預報協助產業；紫外線指引幫助民眾防護。<br>
+                            3. 自動繪圖減少人為錯誤，快速產出標準化圖表支援決策。<span class="citation">[2]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>發展無縫隙雨量及智能即時預警服務 (R2)</td>
+                        <td>
+                            1. 發展雷達資料探勘歷史方案技術。<br>
+                            2. 強化豪大雨特報，強化短延時強降雨預警。<span class="citation">[1]</span>
+                        </td>
+                        <td>
+                            1. 建置鄉鎮沿海之大雷雨即時訊息預警，預計115年正式上線。<br>
+                            2. 協商並完成強化豪大雨特報短延時強降雨之作業標準。<span class="citation">[1]</span>
+                        </td>
+                        <td>
+                            1. 大雷雨預警擴展至鄉鎮沿海，維護沿海休憩、商港漁業與離岸風電安全。<br>
+                            2. 縮短防汛應變反應時間，降低淹水及土石流災害風險。<span class="citation">[2]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 地震測報中心 -->
+        <div id="seismology" class="unit-section">
+            <div class="content-header">
+                <h2>地震測報中心</h2>
+                <p>重點工作：強地動觀測第六期 (強六)、前兆觀測精進、南部海域海纜計畫</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>強地動觀測第六期計畫 (強六)</td>
+                        <td>
+                            1. 現有測站持續妥善維護。<br>
+                            2. 測站密度高地區，地震預警作業時間縮短至7秒。<br>
+                            3. 與15家以上業者合作推展預警應用。<br>
+                            4. 提供140萬筆以上地震資料。<span class="citation">[3]</span>
+                        </td>
+                        <td>
+                            1. 地震預警作業時間縮短至7秒 (6大都會區)。<br>
+                            2. 提供強震即時警報資訊 (EEW) 予民間業者轉發逾100次。<br>
+                            3. 提供資料庫網路下載服務逾148萬筆。<span class="citation">[4]</span>
+                        </td>
+                        <td>
+                            1. 提供靠近震央地區民眾更多預警避災時間。<br>
+                            2. 優化資料庫供產官學研運用。<br>
+                            3. 促進防災產業發展。<span class="citation">[5]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>前兆觀測精進計畫</td>
+                        <td>
+                            1. 升級大地變形觀測站設備18站。<br>
+                            2. 完成3件地震前兆相關研究，至少新增或精進1項分析產品。<span class="citation">[3]</span>
+                        </td>
+                        <td>
+                            1. 完成大地變形觀測站設備18站升級。<br>
+                            2. 蒐錄超過2TB以上地球物理觀測資料。<span class="citation">[4]</span>
+                        </td>
+                        <td>
+                            1. 提供更精準觀測資料，提升地震機率模式準確率。<br>
+                            2. 強化地震前兆致災潛勢監測能力。<span class="citation">[6]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>南部海域海纜計畫</td>
+                        <td>
+                            1. 辦理海纜觀測系統建置案招標。<br>
+                            2. 取得海纜預定舖設路線之調查許可。<br>
+                            3. 既有海纜設備升級。<span class="citation">[3]</span>
+                        </td>
+                        <td>
+                            1. 完成海纜觀測系統建置案招標。<br>
+                            2. 承商完成建置案作業計畫書。<br>
+                            3. 現有海纜觀測系統維持正常運作。<span class="citation">[4]</span>
+                        </td>
+                        <td>
+                            1. 提供西南部沿海海嘯預警應變時間約30分鐘。<br>
+                            2. 有利東部海域地震海嘯監測。<br>
+                            3. 與菲律賓合作建置預警系統，助推南向政策。<span class="citation">[6]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 南區氣象中心 -->
+        <div id="south" class="unit-section">
+            <div class="content-header">
+                <h2>南區氣象中心</h2>
+                <p>重點工作：基本維運、氣象防災推廣、文史研究</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>氣象防災推廣</td>
+                        <td>
+                            1. 更新南區氣象中心3樓展示場及建置金門展示場。<br>
+                            2. 執行氣象變遷環境教育課程（含到校服務）。<br>
+                            3. 執行氣象展示場域維運計畫。<span class="citation">[7]</span>
+                        </td>
+                        <td>
+                            1. 完成展示場更新1式及金門展示場1式。<br>
+                            2. 執行環教課程15場、到校50場、亮點活動5場、推廣活動100場以上。<br>
+                            3. 民眾滿意度達90%。<span class="citation">[8]</span>
+                        </td>
+                        <td>
+                            1. 氣象科普展示與時俱進，傳遞氣象科技知識，延伸至外島。<br>
+                            2. 提升民眾災防風險意識。<span class="citation">[9]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>氣象文史研究及應用</td>
+                        <td>
+                            1. 關鍵史料數位化及跨域研究。<br>
+                            2. 運用氣象史料成果轉為線上文庫。<span class="citation">[8]</span>
+                        </td>
+                        <td>
+                            1. 累積影像2,000幅、繕打800件、翻譯200件。<br>
+                            2. 建置氣象文史跨域研究資訊網頁1式。<br>
+                            3. 製作氣象史料文庫1式。<span class="citation">[9]</span>
+                        </td>
+                        <td>
+                            1. 史料保存並轉化為本土教育素材。<br>
+                            2. 提升氣象服務廣度，供跨領域發展教案繪本。<span class="citation">[10]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 數值資訊組 -->
+        <div id="info" class="unit-section">
+            <div class="content-header">
+                <h2>數值資訊組</h2>
+                <p>重點工作：HPC 高速運算電腦、資訊安全、WINS 系統、資料開放平台</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>數值天氣測報高速運算電腦建設 (HPC)</td>
+                        <td>
+                            1. 推動新竹氣象科技園區規劃與營造。<br>
+                            2. 持續提升 CPU 與 GPU 算力。<br>
+                            3. 維持第6代 HPC 穩定運作。<span class="citation">[11]</span>
+                        </td>
+                        <td>
+                            1. 完成細部設計、都審程序。<br>
+                            2. 營建機電案招標動工，進度達10%。<br>
+                            3. 第6代 HPC 可用性達 99.95%。<span class="citation">[12]</span>
+                        </td>
+                        <td>
+                            1. 提升算力至 85-150 PFlops，穩定提供模式運作。<br>
+                            2. 推動 AI/ML 技術發展。<br>
+                            3. 促進國內 HPC 產業發展及人才培育。<span class="citation">[13]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>天氣資料整合暨即時預報系統 (WINS)</td>
+                        <td>
+                            1. 精進 MDPS、NCS、GRA 等系統並穩定運作。<br>
+                            2. AWIPS2 測試、上線與作業化。<span class="citation">[11]</span>
+                        </td>
+                        <td>
+                            1. 模式導入 ecflow，核心系統可用率達 99.9%。<br>
+                            2. AWIPS2 Q4 完成作業化。<span class="citation">[12]</span>
+                        </td>
+                        <td>
+                            1. 優化全球觀測及模式，支援決策作業。<br>
+                            2. 推動智慧預報助手。<br>
+                            3. 深化臺美技術合作。<span class="citation">[13]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>資料供應服務 (PDS/OD)</td>
+                        <td>
+                            1. 維持對外氣象資料供應服務水準。<br>
+                            2. 建置國家氣象資料庫雛型系統。<span class="citation">[11]</span>
+                        </td>
+                        <td>
+                            1. 完成至少 5 個 API 串接至國家氣象資料庫雛型系統。<br>
+                            2. 完成至少 2 個線上系統串接智慧櫃台。<span class="citation">[12]</span>
+                        </td>
+                        <td>
+                            1. 滿足各界氣象資料需求，支援氣候變遷應用。<br>
+                            2. 協助氣象產業發展。<span class="citation">[13]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 海氣遙測組 -->
+        <div id="remote" class="unit-section">
+            <div class="content-header">
+                <h2>海氣遙測組</h2>
+                <p>重點工作：金門馬祖雷達建置、機動雷達、智慧海象環境監測</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>金馬雷達建置暨即時災防預警</td>
+                        <td>
+                            1. 馬祖觀雨雷達站房工程招標，金門細部設計。<br>
+                            2. 建立移動式雷達觀測作業機制。<br>
+                            3. 維持降雨雷達穩定運作。<span class="citation">[14]</span>
+                        </td>
+                        <td>
+                            1. 馬祖觀雨雷達發包，金門細部設計完成，雷達採購發包。<br>
+                            2. 建立1站移動式雷達支援觀測站，執行125日以上任務。<br>
+                            3. 維持降雨雷達平均妥善率達86%。<span class="citation">[15]</span>
+                        </td>
+                        <td>
+                            1. 提升金馬及海峽上游劇烈天氣預警，強化濃霧監測。<br>
+                            2. 針對季節需求機動強化局域觀測解析度。<br>
+                            3. 改善雷達定量降水預報準確度。<span class="citation">[16]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>精進海象遙測監測</td>
+                        <td>
+                            1. 維持海象雷達、電離層雷達、剖風儀穩定運作。<br>
+                            2. 建立海洋雷達陣列天線檢查標準及波流圖層。<span class="citation">[14]</span>
+                        </td>
+                        <td>
+                            1. 彭佳嶼、桃園雷達備援系統建置。<br>
+                            2. 完成海洋雷達陣列天線檢查標準程序化。<span class="citation">[15]</span>
+                        </td>
+                        <td>
+                            1. 提供台灣北部及海峽北部海面較大範圍的面化資料。<br>
+                            2. 強化雷達資料使用成效。<span class="citation">[16]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+         <!-- 海象氣候組 -->
+         <div id="climate" class="unit-section">
+            <div class="content-header">
+                <h2>海象氣候組</h2>
+                <p>重點工作：海象觀測網、海象預報、氣候預報、跨域服務（農/漁/能/水）</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>維護海象觀測網</td>
+                        <td>
+                            完成12座資料浮標、3座水位浮標等布放回收與維運。<span class="citation">[17]</span>
+                        </td>
+                        <td>
+                            目標觀測成功率達90%以上。<span class="citation">[18]</span>
+                        </td>
+                        <td>
+                            監測及蒐集海氣象資料，供預報、防災、航運及遊憩使用。<span class="citation">[19]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>精進海象預報技術</td>
+                        <td>
+                            1. 建置環島異常波浪預警系統。<br>
+                            2. 發展 AI 裂流辨識、藍色公路預報、澎湖低海溫預報。<span class="citation">[17]</span>
+                        </td>
+                        <td>
+                            1. 完成 3 站異常波浪預報系統重新率定。<br>
+                            2. 建置 1 站作業化裂流即時警示系統。<br>
+                            3. 完成藍色公路波浪預報產品、澎湖低海溫 AI 模型。<span class="citation">[20]</span>
+                        </td>
+                        <td>
+                            更新藍色公路波浪預報，保障遊憩安全；降低澎湖箱網養殖寒害損失。<span class="citation">[19]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>精進短期氣候預報</td>
+                        <td>
+                            完成臺灣極端高溫趨勢分析，新增未來3個月縣市預報指引。<span class="citation">[17]</span>
+                        </td>
+                        <td>
+                            官方版未來1至3個月縣市預報上線。<span class="citation">[20]</span>
+                        </td>
+                        <td>
+                            提升氣候預報至縣市等級，協助地方因應極端氣候。<span class="citation">[19]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>跨域服務 (能源/水資源)</td>
+                        <td>
+                            1. 建置短時太陽能發電密度預測系統。<br>
+                            2. 產製多元乾旱指標監測產品。<span class="citation">[18]</span>
+                        </td>
+                        <td>
+                            1. 完成太陽能預測及農電共生微氣候監測。<br>
+                            2. 建立臺灣乾旱整合資訊平臺。<span class="citation">[20]</span>
+                        </td>
+                        <td>
+                            回饋台電支援電力調度；強化水資源部門氣候韌性。<span class="citation">[21]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 大氣觀測組 -->
+        <div id="obs" class="unit-section">
+            <div class="content-header">
+                <h2>大氣觀測組</h2>
+                <p>重點工作：儀器校正、自動測報系統、無人機觀測、海象監測</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>作業系統維運與服務</td>
+                        <td>
+                            1. 六大類地面觀測儀器實驗室通過 ISO 17025 認證。<br>
+                            2. 災害防救通報預警系統優化。<br>
+                            3. 維運雨量自動測報系統及高山離島自動站。<span class="citation">[22]</span>
+                        </td>
+                        <td>
+                            1. 完成14種校正方法認證。<br>
+                            2. 即時通報正確率達95%。<br>
+                            3. 自動測報正確率達95%及系統可用率達98%。<span class="citation">[22]-[23]</span>
+                        </td>
+                        <td>
+                            1. 維持氣象觀測追溯至世界標準。<br>
+                            2. 減少資訊落差與通報延遲。<br>
+                            3. 確保資料穩定性，降低錯誤資料影響。<span class="citation">[23]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>技術發展與應用</td>
+                        <td>
+                            1. 完成迷你大氣剖面自動觀測系統建置。<br>
+                            2. 太空天氣資料應用預報模式。<br>
+                            3. 閃電與落雷偵測系統優化 (Cross loop天線)。<span class="citation">[24]</span>
+                        </td>
+                        <td>
+                            1. 完成迷你大氣剖面自動觀測系統。<br>
+                            2. 完成太空天氣數值預測系統作業化建置。<br>
+                            3. 完成 Cross loop 天線資料處理流程。<span class="citation">[25]</span>
+                        </td>
+                        <td>
+                            1. 提升垂直剖面觀測密度與時效性。<br>
+                            2. 提供衛星操控及通訊所需電離層資訊。<br>
+                            3. 強化雲間閃電偵測能力。<span class="citation">[26]-[27]</span>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>作業精進 (無人機/AI)</td>
+                        <td>
+                            1. 完成大氣邊界層垂直剖面自動觀測系統 (無人機)。<br>
+                            2. AI 智慧低能見度監測系統。<span class="citation">[28]</span>
+                        </td>
+                        <td>
+                            1. 採購多軸旋翼機觀測系統 16 套。<br>
+                            2. 低能見度警示事件 5 分鐘內發布。<span class="citation">[28]-[29]</span>
+                        </td>
+                        <td>
+                            1. 提升大氣邊界層 (溫濕壓風及PM2.5) 觀測能力。<br>
+                            2. 降低濃霧誤判率，提高交通決策效率。<span class="citation">[29]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 科技發展組 -->
+        <div id="tech" class="unit-section">
+            <div class="content-header">
+                <h2>科技發展組 (NWP/雷達/衛星)</h2>
+                <p>重點工作：數值預報模式 (NWP)、雷達降雨估計、衛星監測技術</p>
+            </div>
+            <table>
+                <thead><tr><th>小組</th><th>重點工項 / OKR</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>NWP 小組</td>
+                        <td>
+                            <strong>OKR:</strong><br>
+                            1. 完成全球 AI 系集模型 (MLWP) 建置。<br>
+                            2. 完成臺灣區域 MLWP 雛型作業環境。<br>
+                            3. 新一代 NWP 模式 (MPAS/JEDI) 測試平台。<span class="citation">[30]</span>
+                        </td>
+                        <td>
+                            1. TWRF 解析度提升至 10/2 公里。<br>
+                            2. 颱風路徑預報改進 5%。<br>
+                            3. 完成 MLWP 全球系集預報系統初版。<span class="citation">[30]-[31]</span>
+                        </td>
+                        <td>
+                            1. 改進模式誤差，提升預報能力。<br>
+                            2. 接軌國際 AI 發展趨勢。<br>
+                            3. 發展先進資料同化技術。<span class="citation">[31]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>雷達小組</td>
+                        <td>
+                            <strong>OKR:</strong><br>
+                            1. 產製高品質單雷達極座標產品。<br>
+                            2. 未來 0-1 小時系集 QPN (定量降水預報) 產品。<br>
+                            3. AI 雷雨對流胞偵測追蹤。<span class="citation">[32]</span>
+                        </td>
+                        <td>
+                            1. 降水產品解析度提升至 0.01 度。<br>
+                            2. 系集 QPN 預報延時提升為 1.5-2 小時。<br>
+                            3. 完成結合 AI 的 SCIT 雷雨胞預警系統。<span class="citation">[33]</span>
+                        </td>
+                        <td>
+                            1. 提升短延時強降雨預報能力。<br>
+                            2. 強化雷雨胞雙偏極化參數分析。<br>
+                            3. 提升航行安全與防災應變 (近海風場)。<span class="citation">[34]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>衛星小組</td>
+                        <td>
+                            <strong>OKR:</strong><br>
+                            1. 拓展遙測估計降水範圍。<br>
+                            2. 建立高時空解析度近海風場推估。<br>
+                            3. 提升日射量監測/預報精度。<span class="citation">[35]-[36]</span>
+                        </td>
+                        <td>
+                            1. 完成開放洋面與菲律賓地區衛星降水估計模型。<br>
+                            2. 完成近海風場推估模型。<br>
+                            3. 完成 2 小時日射量預報成效評估。<span class="citation">[36]</span>
+                        </td>
+                        <td>
+                            1. 增加防災作業前置時間 (劇烈天氣)。<br>
+                            2. 支援綠能電力調度。<span class="citation">[37]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 綜合規劃組 -->
+        <div id="planning" class="unit-section">
+            <div class="content-header">
+                <h2>綜合規劃組</h2>
+                <p>重點工作：氣象產業、災防預警、數位傳播 (App/Web)、大廳更新</p>
+            </div>
+            <table>
+                <thead><tr><th>重點工項</th><th>關鍵成果 (OKR)</th><th>績效指標 (KPI)</th><th>主要效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>氣象產業及法規</td>
+                        <td>
+                            1. 辦理第7屆臺灣氣象產業論壇。<br>
+                            2. 研擬氣象鑑定操作指引草案。<br>
+                            3. 規劃氣象產業人才職能基準。<span class="citation">[38]-[39]</span>
+                        </td>
+                        <td>
+                            1. 完成 3 班職能訓練。<br>
+                            2. 完成氣象鑑定操作指引草案。<br>
+                            3. 完成 1 項產業人才職能基準。<span class="citation">[38]-[39]</span>
+                        </td>
+                        <td>
+                            1. 培育氣候服務人才，促進技術合作。<br>
+                            2. 增強氣象鑑定公信力。<br>
+                            3. 縮短學用落差，建立具公信力認證。<span class="citation">[38]-[39]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>智慧數位傳播</td>
+                        <td>
+                            1. 強化全球資訊網服務。<br>
+                            2. 優化「W-生活氣象」App，整合地震與健康氣象。<br>
+                            3. 發展「雲寶問天氣」AI 服務 (LINE平台)。<span class="citation">[40]</span>
+                        </td>
+                        <td>
+                            1. 生活氣象 App 下載達 630 萬人次。<br>
+                            2. 完成新版 App 開發，整併 3 款 App 主要功能。<br>
+                            3. 多語言警特報推播準確率 100%。<span class="citation">[40]</span>
+                        </td>
+                        <td>
+                            1. 提升 App 服務範圍與便利性。<br>
+                            2. 擴大使用族群觸及率 (LINE)。<br>
+                            3. 提升政府數位服務品質與國際化。<span class="citation">[40]</span>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>大廳優化案</td>
+                        <td>
+                            完成大廳更新工程 (入口、公共服務區、SOS展區)。<span class="citation">[41]</span>
+                        </td>
+                        <td>
+                            Q4 完成第 9-13 階段工程並驗收。<span class="citation">[41]</span>
+                        </td>
+                        <td>
+                            1. 整合入口機能，動線分流。<br>
+                            2. 營造專業親民開放的入口形象。<span class="citation">[41]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 秘書室/人事室 -->
+        <div id="admin" class="unit-section">
+            <div class="content-header">
+                <h2>秘書室 & 人事室</h2>
+                <p>重點工作：行政效能、綠色運輸、人力資源</p>
+            </div>
+            <table>
+                <thead><tr><th>單位</th><th>重點執行規劃</th><th>預期成果/效益</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>秘書室</td>
+                        <td>
+                            1. <strong>營建工程：</strong> 辦理氣象站房舍整修、高山離島站區邊坡鞏固。<br>
+                            2. <strong>交通設備：</strong> 汰購電動汽車 2 輛 (綠色運輸)。<br>
+                            3. <strong>一般行政：</strong> 新增車牌辨識系統，強化資安與財產管理。<span class="citation">[42]</span>
+                        </td>
+                        <td>
+                            1. 完成 28 個氣象站房舍整修，提升安全性。<br>
+                            2. 完成公務車輛電動化轉型里程碑，落實環保。<br>
+                            3. 全面提升行政效率與便民服務。<span class="citation">[42]-[43]</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>人事室</td>
+                        <td>
+                            1. <strong>文康活動：</strong> 生日禮金、親子活動、員工協助方案。<br>
+                            2. <strong>教育訓練：</strong> 員工進修補助、霸凌防治、管理職能訓練。<span class="citation">[44]</span>
+                        </td>
+                        <td>
+                            1. 強化內部凝聚力，促進跨部門交流。<br>
+                            2. 提升專業知能，營造友善職場。<span class="citation">[44]</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function showUnit(unitId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.unit-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected section
+            const selectedSection = document.getElementById(unitId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // Update nav buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Find the button that called this function and make it active
+            // Simple way: iterate and check onclick attribute or use event delegation. 
+            // Here using a simpler visual update based on click target isn't passed, 
+            // so we rely on the user clicking. Let's fix the button state:
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
